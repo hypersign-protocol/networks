@@ -1,0 +1,26 @@
+# API framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# Database
+sqlalchemy==2.0.30
+
+# Config
+python-dotenv==1.0.1
+
+# Scheduler
+apscheduler==3.10.4
+
+# LLM
+anthropic==0.28.0
+
+# Scrapers
+google-api-python-client==2.131.0
+telethon==1.36.0
+tweepy==4.14.0
+instagrapi==2.1.2
+TikTokApi==6.3.3
+
+# Utilities
+httpx==0.27.0
