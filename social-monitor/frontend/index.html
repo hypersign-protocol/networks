@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Monitor</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <span class="logo">📡 Social Monitor</span>
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="dashboard">Дашборд</button>
+      <button class="tab-btn" data-tab="feed">Лента</button>
+      <button class="tab-btn" data-tab="sources">Источники</button>
+      <button class="tab-btn" data-tab="report">LLM Отчёт</button>
+    </div>
+    <span class="last-updated" id="lastUpdated"></span>
+  </nav>
+
+  <!-- DASHBOARD TAB -->
+  <div id="tab-dashboard" class="tab-content active">
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <div class="charts-row">
+      <div class="card chart-card">
+        <h3>Тональность по платформам</h3>
+        <canvas id="sentimentChart"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h3>Топ тем (7 дней)</h3>
+        <canvas id="topicsChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Активность по дням</h3>
+      <canvas id="activityChart"></canvas>
+    </div>
+  </div>
+
+  <!-- FEED TAB -->
+  <div id="tab-feed" class="tab-content hidden">
+    <div class="feed-controls">
+      <select id="feedPlatformFilter">
+        <option value="">Все платформы</option>
+        <option value="youtube">YouTube</option>
+        <option value="telegram">Telegram</option>
+        <option value="twitter">Twitter / X</option>
+        <option value="instagram">Instagram</option>
+        <option value="tiktok">TikTok</option>
+      </select>
+      <button class="btn" onclick="loadFeed()">Обновить</button>
+    </div>
+    <div id="feedList" class="feed-list"></div>
+  </div>
+
+  <!-- SOURCES TAB -->
+  <div id="tab-sources" class="tab-content hidden">
+    <div class="card add-source-card">
+      <h3>Добавить источник</h3>
+      <div class="add-source-form">
+        <select id="newPlatform">
+          <option value="youtube">YouTube</option>
+          <option value="telegram">Telegram</option>
+          <option value="twitter">Twitter / X</option>
+          <option value="instagram">Instagram</option>
+          <option value="tiktok">TikTok</option>
+        </select>
+        <input id="newHandle" type="text" placeholder="@username или channel_id" />
+        <input id="newName" type="text" placeholder="Название (необязательно)" />
+        <button class="btn btn-primary" onclick="addSource()">Добавить</button>
+      </div>
+    </div>
+    <div id="sourcesList" class="sources-list"></div>
+  </div>
+
+  <!-- LLM REPORT TAB -->
+  <div id="tab-report" class="tab-content hidden">
+    <div id="reportContainer" class="card report-card">
+      <p class="loading">Загрузка отчёта…</p>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
